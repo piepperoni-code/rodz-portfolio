@@ -1,0 +1,107 @@
+/* ---------- Side menu: a circuit trace with one contact point per section ----------
+   Wide screens only; phones and tablets keep the top menu. */
+.rail { display: none; }
+@media (min-width: 1200px) {
+  .rail {
+    display: block; position: fixed; left: 26px; top: 50%; z-index: 80;
+    translate: 0 -50%;
+    opacity: 0; transition: opacity 500ms var(--ease-out), translate 500ms var(--ease-out);
+  }
+  .rail.is-on { opacity: 1; }
+  .cine-hold .rail { opacity: 0 !important; }
+
+  .rail__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; position: relative; z-index: 1; }
+  .rail__track { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: rgba(255, 212, 59, .14); }
+  .rail__fill {
+    position: absolute; left: 0; top: 0; width: 100%; height: var(--fill, 0px); border-radius: inherit;
+    background: linear-gradient(var(--color-accent), #fff3b0);
+    box-shadow: 0 0 10px rgba(255, 212, 59, .6);
+    transition: height 450ms cubic-bezier(.3, .7, .2, 1);
+  }
+  .rail__spark {   /* the bright tip of the current */
+    position: absolute; left: 50%; top: var(--fill, 0px); width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+    background: #fff; box-shadow: 0 0 10px 3px rgba(255, 220, 90, .85);
+    transition: top 450ms cubic-bezier(.3, .7, .2, 1);
+  }
+
+  .rail__link { position: relative; display: flex; align-items: center; gap: 0; height: 16px; color: var(--color-text-muted); text-decoration: none; outline: none; }
+  .rail__via {
+    flex: none; width: 16px; height: 16px; border-radius: 50%;
+    border: 2px solid rgba(255, 212, 59, .35); background: var(--color-bg);
+    transition: border-color 300ms var(--ease-out), background-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out), scale 300ms var(--ease-out);
+  }
+  .rail__link.is-past .rail__via { border-color: var(--color-accent); }
+  .rail__link.is-active .rail__via {
+    border-color: var(--color-accent); background: var(--color-accent); scale: 1.15;
+    box-shadow: 0 0 0 5px rgba(255, 212, 59, .14), 0 0 16px rgba(255, 212, 59, .7);
+  }
+
+  /* label: a short trace leads out from the contact point to a small tag */
+  .rail__label {
+    position: relative; display: inline-flex; align-items: center; gap: 8px; margin-left: 22px; padding: 6px 12px 6px 10px;
+    border: 1px solid rgba(255, 212, 59, .28); border-radius: 8px;
+    background: rgba(17, 18, 21, .88); backdrop-filter: blur(6px);
+    font: 500 13px/1 var(--font-body); color: var(--color-text); white-space: nowrap;
+    opacity: 0; translate: -8px 0; pointer-events: none;
+    transition: opacity 250ms var(--ease-out), translate 300ms var(--ease-out), border-color 250ms;
+  }
+  .rail__label::before {
+    content: ""; position: absolute; right: 100%; top: 50%; width: 22px; height: 2px; margin-top: -1px;
+    background: var(--color-accent); transform-origin: left; scale: 0 1; transition: scale 250ms var(--ease-out);
+  }
+  .rail__label b { font: 600 11px/1 var(--font-mono, ui-monospace, monospace); color: var(--color-accent); letter-spacing: .04em; }
+
+  .rail:hover .rail__label, .rail:focus-within .rail__label { opacity: .75; translate: 0 0; pointer-events: auto; }
+  .rail__link:hover .rail__label, .rail__link:focus-visible .rail__label { opacity: 1; border-color: var(--color-accent); }
+  .rail__link:hover .rail__label::before, .rail__link:focus-visible .rail__label::before,
+  .rail__link.is-active .rail__label::before { scale: 1 1; }
+  .rail__link:hover .rail__via, .rail__link:focus-visible .rail__via { border-color: var(--color-accent); scale: 1.2; box-shadow: 0 0 14px rgba(255, 212, 59, .6); }
+  .rail__link:focus-visible .rail__via { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+  .rail:hover .rail__link.is-active .rail__label, .rail:focus-within .rail__link.is-active .rail__label { opacity: 1; }
+}
+/* with a wide side margin, the current section's name stays visible */
+@media (min-width: 1500px) {
+  .rail__link.is-active .rail__label { opacity: 1; translate: 0 0; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail__fill, .rail__spark, .rail__label, .rail__via { transition: none; }
+}
+
+/* ---------- Narrower screens: icons instead of section names ---------- */
+.rail__ic { display: none; }
+@media (min-width: 1200px) and (max-width: 1499px) {
+  .rail__label { gap: 0; padding: 0; width: 34px; height: 34px; justify-content: center; border-radius: 10px; }
+  .rail__label b { display: none; }
+  .rail__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }   /* still read out by screen readers */
+  .rail__ic {
+    display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+    color: var(--color-text-muted); transition: color 250ms var(--ease-out), scale 300ms var(--ease-out);
+  }
+  .rail__list { gap: 28px; }
+  .rail__link:hover .rail__ic, .rail__link:focus-visible .rail__ic, .rail__link.is-active .rail__ic { color: var(--color-accent); scale: 1.08; }
+  .rail__link.is-active .rail__label { border-color: rgba(255, 212, 59, .6); box-shadow: 0 0 14px -4px rgba(255, 212, 59, .55); }
+  /* the current section's icon stays out so you can see where you are */
+  .rail__link.is-active .rail__label { opacity: 1; translate: 0 0; pointer-events: auto; }
+}
+
+/* the logo moves onto the side menu while the top header is hidden */
+@media (min-width: 1200px) {
+  .rail__logo {
+    position: absolute; left: 8px; bottom: calc(100% + 26px); translate: -50% 0; text-decoration: none; color: var(--color-text);
+    opacity: 0; pointer-events: none; transform: translateY(-36px) scale(.85);
+    transition: opacity 350ms var(--ease-out), transform 500ms cubic-bezier(.3, 1.3, .5, 1);
+  }
+  .rail__logo .logo__mark { font-size: 1rem; padding: 5px 9px 5px 8px; background: rgba(12, 13, 15, .82); backdrop-filter: blur(6px); }
+  .rail__logo:hover .logo__mark, .rail__logo:focus-visible .logo__mark { border-color: var(--color-accent); }
+  .rail__logo:hover .logo__dot { animation: pulse 1.2s ease-in-out infinite; }
+  .rail__logo:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 12px; }
+  .nav-hidden .rail__logo { opacity: 1; pointer-events: auto; transform: none; }
+  /* a short trace joins the logo to the top of the menu */
+  .rail__logo::after {
+    content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 26px; margin-left: -1px;
+    background: linear-gradient(var(--color-accent), rgba(255, 212, 59, .14)); transform-origin: top; scale: 1 0;
+    transition: scale 400ms var(--ease-out) 150ms;
+  }
+  .nav-hidden .rail__logo::after { scale: 1 1; }
+}
+@media (prefers-reduced-motion: reduce) { .rail__logo, .rail__logo::after { transition: opacity 150ms linear; } }

@@ -1,0 +1,113 @@
+/*
+  ==========================================================
+  BRAND NOTES: Sample Portfolio (dark theme, yellow accent)
+  ----------------------------------------------------------
+  Personality: confident, warm, modern, a little playful.
+  Look: near-black backgrounds, soft raised surfaces,
+        one bright yellow accent used sparingly for focus
+        (buttons, links, highlights, shapes).
+  Fonts: Space Grotesk (headings), Inter (body),
+         JetBrains Mono (labels).
+  Voice: short, active, human. Verbs on buttons.
+  Contrast: text on bg is above 7:1, and --color-on-accent
+            on --color-accent is above 12:1 (WCAG AAA).
+  Errors: coral. --color-error-text for messages,
+          --color-error-border for invalid field borders,
+          --color-error-shadow for the invalid focus glow.
+  Rule: change colours here only. Never hard-code hex values
+        in other stylesheets.
+  Add to <head>:
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  ==========================================================
+*/
+
+:root {
+  /* Backgrounds and surfaces */
+  --color-bg: #0c0d0f;
+  --color-bg-alt: #121316;
+  --color-bg-glass: rgba(12, 13, 15, 0.82);
+  --color-surface: #18191d;
+  --color-surface-2: #202227;
+  --color-border: #2c2e34;
+  --color-border-strong: #6b7280; /* form field borders (3:1 non-text contrast) */
+
+  /* Text */
+  --color-text: #f3f4f6;
+  --color-text-muted: #a3a9b6;
+  --color-on-accent: #14120a;
+
+  /* Accent (yellow) */
+  --color-accent: #ffd43b;
+  --color-accent-hover: #ffe066;
+  --color-accent-active: #f2be0a;
+  --color-accent-soft: rgba(255, 212, 59, 0.12);
+  --color-accent-glow: rgba(255, 212, 59, 0.35);
+
+  /* Errors */
+  --color-error: #ff7a59;
+  --color-error-text: #ff9a80;
+  --color-error-soft: rgba(255, 122, 89, 0.18);
+  --color-error-border: #ff7a59;
+  --color-error-shadow: rgba(255, 122, 89, 0.18);
+
+  /* Shapes for background decoration */
+  --shape-fill: rgba(255, 212, 59, 0.08);
+  --shape-stroke: rgba(255, 212, 59, 0.25);
+
+  /* Typography */
+  --font-heading: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-2xl: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --text-hero: clamp(2.75rem, 2rem + 4vw, 5.5rem);
+
+  /* Spacing, radius, shadow */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 7rem;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 0 1px var(--color-accent-soft), 0 8px 30px var(--color-accent-glow);
+
+  /* Motion */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 700ms;
+
+  /* Layout */
+  --container: 1120px;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

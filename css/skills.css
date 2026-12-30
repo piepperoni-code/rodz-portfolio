@@ -1,0 +1,176 @@
+/* ==========================================================
+   Tools and strengths: scattered logo bubbles + a window box.
+   ========================================================== */
+.sky { position: relative; height: clamp(520px, 46vw, 600px); margin-top: 18px; }
+@media (max-width: 639px) { .sky { height: 780px; } }
+.sky:not(.is-live) { height: auto; }
+.sky__hint { margin-top: 10px; color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.bub {
+  --s: 80px;
+  position: absolute; left: 0; top: 0; width: var(--s); height: var(--s);
+  padding: 0; border: 0; background: none; cursor: pointer; z-index: 2;
+  border-radius: 24%;
+  transition: left 800ms var(--ease-out), top 800ms var(--ease-out), width 800ms var(--ease-out), height 800ms var(--ease-out),
+              opacity 500ms var(--ease-out), filter 500ms var(--ease-out);
+}
+.bub__in {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 24%;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  box-shadow: 0 14px 34px -12px rgba(0, 0, 0, .6);
+  animation: bob var(--fd, 6s) ease-in-out var(--fl, 0s) infinite alternate;
+  transition: border-color 350ms var(--ease-out), background-color 350ms var(--ease-out), box-shadow 450ms var(--ease-out), scale 450ms var(--ease-out);
+}
+@keyframes bob { from { translate: 0 -3px; } to { translate: 0 3px; } }
+.bub svg { width: 46%; height: 46%; }
+.bub .ic { width: 38%; height: 38%; color: var(--color-accent); }
+.bub--trait .bub__in { background: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface)); border-color: color-mix(in srgb, var(--color-accent) 30%, var(--color-border)); }
+.mark {
+  display: grid; place-items: center; width: 52%; aspect-ratio: 1; border-radius: 26%;
+  background: color-mix(in srgb, var(--mk) 18%, #0c0d0f); border: 2px solid var(--mk); color: var(--mk);
+  font: 700 calc(var(--s) * .2)/1 var(--font-heading); letter-spacing: -.02em;
+}
+.bub__name {
+  position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0;
+  white-space: nowrap; font-size: var(--text-xs); color: var(--color-text-muted);
+  opacity: 0; transition: opacity 300ms var(--ease-out), color 300ms;
+}
+.bub:hover .bub__in, .bub:focus-visible .bub__in {
+  border-color: var(--color-accent); scale: 1.08;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .7), 0 0 0 6px var(--color-accent-soft);
+}
+.bub:hover .bub__name, .bub:focus-visible .bub__name { opacity: 1; color: var(--color-text); }
+.bub:focus-visible { outline: none; }
+
+/* when one is open, the rest step back */
+.sky__veil { position: absolute; inset: -20px; z-index: 3; opacity: 0; pointer-events: none; transition: opacity 500ms var(--ease-out); }
+.sky.has-open .sky__veil { opacity: 1; pointer-events: auto; }
+.sky.has-open .bub:not(.is-open) { opacity: .18; filter: blur(2px) grayscale(.6); pointer-events: none; }
+.bub.is-open { z-index: 5; }
+.bub.is-open .bub__in { animation: none; translate: none; scale: 1; border-color: var(--color-accent); box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .7), 0 0 0 8px var(--color-accent-soft); }
+.bub.is-open .bub__name { opacity: 0; }
+
+/* the window box */
+.skwin {
+  position: absolute; left: 50%; z-index: 6; width: min(520px, calc(100% - 8px)); translate: -50% 0;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .75);
+  opacity: 0; transform: translateY(14px) scale(.97); transform-origin: 50% 0;
+  transition: opacity 450ms var(--ease-out) 250ms, transform 550ms var(--ease-out) 250ms;
+}
+.skwin.is-in { opacity: 1; transform: none; }
+.skwin[hidden] { display: none; }
+.skwin__bar { display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--color-border); }
+.skwin__dots { display: flex; gap: 6px; }
+.skwin__dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--color-border); }
+.skwin__dots i:first-child { background: var(--color-accent); }
+.skwin__kind { flex: 1; font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); }
+.skwin__x {
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+  background: none; border: 1px solid var(--color-border); color: var(--color-text-muted);
+  transition: background-color 300ms, color 300ms, border-color 300ms;
+}
+.skwin__x svg { width: 18px; height: 18px; }
+.skwin__x:hover { background: var(--color-accent); color: var(--color-on-accent); border-color: var(--color-accent); }
+.skwin__body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 12px; }
+.skwin__body h3 { font-size: var(--text-xl); font-weight: 700; line-height: 1.1; }
+.skwin__desc { color: var(--color-text-muted); line-height: 1.6; }
+.skwin__label { display: block; font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: 8px; }
+.skwin__used ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.skwin__used li { padding: 4px 12px; border-radius: var(--radius-pill); border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent); color: var(--color-accent); font: 400 var(--text-xs)/1.5 var(--font-mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bub, .bub__in, .skwin, .sky__veil { transition: none; animation: none; }
+}
+
+/* ---------- Colour by category, tilted, filling the area ---------- */
+.bub__in {
+  rotate: var(--rot, 0deg);
+  background: color-mix(in srgb, var(--cc) 13%, var(--color-surface));
+  border: 1.5px solid color-mix(in srgb, var(--cc) 55%, transparent);
+  transition: border-color 350ms var(--ease-out), background-color 350ms var(--ease-out), box-shadow 450ms var(--ease-out),
+              scale 450ms var(--ease-out), rotate 600ms var(--ease-out), opacity 400ms var(--ease-out), filter 400ms var(--ease-out);
+}
+.bub svg { width: 50%; height: 50%; }
+.bub .ic { width: 42%; height: 42%; color: var(--cc); }
+.bub:hover .bub__in, .bub:focus-visible .bub__in {
+  rotate: 0deg; border-color: var(--cc); scale: 1.08;
+  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .7), 0 0 0 6px color-mix(in srgb, var(--cc) 22%, transparent);
+}
+.bub.is-open .bub__in { rotate: 0deg; border-color: var(--cc); box-shadow: 0 20px 50px -10px rgba(0, 0, 0, .7), 0 0 0 8px color-mix(in srgb, var(--cc) 25%, transparent); }
+
+/* category key */
+.skkey { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.skkey__b {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px;
+  border-radius: var(--radius-pill); border: 1px solid var(--color-border); background: var(--color-surface);
+  color: var(--color-text); font: 500 var(--text-sm)/1 var(--font-body);
+  transition: border-color 300ms var(--ease-out), background-color 300ms var(--ease-out), box-shadow 400ms var(--ease-out), translate 400ms var(--ease-out);
+}
+.skkey__sw { width: 14px; height: 14px; border-radius: 4px; background: color-mix(in srgb, var(--cc) 30%, transparent); border: 1.5px solid var(--cc); rotate: -8deg; }
+.skkey__n { font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); }
+.skkey__b:hover { border-color: var(--cc); translate: 0 -2px; }
+.skkey__b[aria-pressed="true"] {
+  border-color: var(--cc); background: color-mix(in srgb, var(--cc) 16%, var(--color-surface));
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--cc) 20%, transparent), 0 0 24px color-mix(in srgb, var(--cc) 35%, transparent);
+}
+.skkey__b[aria-pressed="true"] .skkey__sw { background: var(--cc); }
+
+/* a lit category glows, the others step back */
+.sky[data-lit] .bub .bub__in { opacity: .25; filter: grayscale(.7); }
+.sky[data-lit="dev"] .bub[data-cat="dev"] .bub__in,
+.sky[data-lit="ai"] .bub[data-cat="ai"] .bub__in,
+.sky[data-lit="design"] .bub[data-cat="design"] .bub__in,
+.sky[data-lit="trait"] .bub[data-cat="trait"] .bub__in {
+  opacity: 1; filter: none; border-color: var(--cc); scale: 1.06;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--cc) 24%, transparent), 0 0 38px color-mix(in srgb, var(--cc) 55%, transparent);
+  animation: bob var(--fd, 6s) ease-in-out var(--fl, 0s) infinite alternate, litpulse 2.4s ease-in-out infinite alternate;
+}
+@keyframes litpulse { from { box-shadow: 0 0 0 4px color-mix(in srgb, var(--cc) 18%, transparent), 0 0 22px color-mix(in srgb, var(--cc) 35%, transparent); }
+  to { box-shadow: 0 0 0 7px color-mix(in srgb, var(--cc) 28%, transparent), 0 0 46px color-mix(in srgb, var(--cc) 60%, transparent); } }
+.skwin__dots i:first-child { background: var(--cc, var(--color-accent)); }
+.skwin__used li { border-color: color-mix(in srgb, var(--cc, var(--color-accent)) 50%, transparent); color: var(--cc, var(--color-accent)); }
+@media (prefers-reduced-motion: reduce) { .skkey__b { transition: none; } .sky[data-lit] .bub .bub__in { animation: none !important; } }
+
+/* ---------- Logos only; the box appears on hover ---------- */
+.bub__in {
+  background: transparent; border-color: transparent; box-shadow: none;
+}
+.bub svg { width: 80%; height: 80%; }
+.bub .ic { width: 68%; height: 68%; }
+.bub .mark { scale: 1.55; }
+.bub:hover, .bub:focus-visible { z-index: 8; }
+.bub:hover .bub__in, .bub:focus-visible .bub__in {
+  background: color-mix(in srgb, var(--cc) 14%, var(--color-surface));
+  border-color: var(--cc);
+}
+.bub.is-open .bub__in { background: color-mix(in srgb, var(--cc) 14%, var(--color-surface)); }
+/* the name: never tilted, sits below the logo on top of everything */
+.bub__name {
+  top: calc(100% + 12px); z-index: 9; pointer-events: none;
+  padding: 7px 12px; border-radius: var(--radius-pill);
+  background: #0b0d12; border: 1px solid var(--cc); color: var(--color-text);
+  font: 600 var(--text-sm)/1 var(--font-body);
+  box-shadow: 0 10px 26px -6px rgba(0, 0, 0, .85);
+  translate: -50% 4px; transition: opacity 250ms var(--ease-out), translate 300ms var(--ease-out);
+}
+.bub.is-up .bub__name { top: auto; bottom: calc(100% + 12px); translate: -50% -4px; }
+.bub:hover .bub__name, .bub:focus-visible .bub__name { opacity: 1; translate: -50% 0; }
+/* a lit category shows its boxes and glows */
+.sky[data-lit="dev"] .bub[data-cat="dev"] .bub__in,
+.sky[data-lit="ai"] .bub[data-cat="ai"] .bub__in,
+.sky[data-lit="design"] .bub[data-cat="design"] .bub__in,
+.sky[data-lit="trait"] .bub[data-cat="trait"] .bub__in { background: color-mix(in srgb, var(--cc) 14%, var(--color-surface)); }
+.sky[data-lit] .bub .bub__in { opacity: .18; }
+
+/* the open tile is always fully lit, whatever category is highlighted */
+.sky .bub.is-open .bub__in,
+.sky[data-lit] .bub.is-open .bub__in {
+  opacity: 1; filter: none; scale: 1; rotate: 0deg;
+  background: color-mix(in srgb, var(--cc) 16%, var(--color-surface)); border-color: var(--cc);
+  animation: litpulse 2.4s ease-in-out infinite alternate;
+}
+
+/* logos whose brand colour is dark are drawn light so they show on the dark background */
+.logo-dk { fill: #f3f4f6; }
+.logo-dk-s { stroke: #f3f4f6; }

@@ -1,0 +1,8 @@
+/* Scroll layer helpers (js/scroll.js). GSAP owns these elements' motion,
+   so CSS must not smooth their transform/opacity/filter. */
+.has-scrollfx .sx { transition-property: border-color, box-shadow, background-color, color, translate !important; }
+.has-scrollfx .sx.reveal { transform: none; filter: none; opacity: 1; }
+.sw { display: inline; }
+.marquee { will-change: transform; }
+.has-scrollfx .hero > .container { will-change: transform, filter, opacity; }
+#sky .bub { will-change: transform; }

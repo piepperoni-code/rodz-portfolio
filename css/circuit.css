@@ -1,0 +1,25 @@
+/* ==========================================================
+   Circuit board theme: gold traces run into a glowing chip in
+   the hero, pulses race along them (js/circuit.js), and faint
+   traces with the odd pulse sit behind every section.
+   ========================================================== */
+.circuit { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block;
+  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,.35) 0%, #000 55%); mask-image: linear-gradient(to right, rgba(0,0,0,.35) 0%, #000 55%); }
+.hero__inner { position: relative; z-index: 1; }
+.hero__lead, .hero__rotate { text-shadow: 0 2px 14px rgba(8, 8, 10, .9); }
+
+/* faint traces behind every section */
+.starsky { position: fixed; inset: 0; z-index: 0; pointer-events: none; display: block; width: 100%; height: 100%; }
+main, .footer { position: relative; z-index: 1; }
+.section--alt { background: rgba(18, 19, 22, .8); }
+.footer { background: rgba(12, 13, 15, .86); }
+
+/* grab area over the hero chip (the chip itself is drawn on the canvas) */
+.hero { position: relative; }
+.chip-grab {
+  position: absolute; left: 0; top: 0; z-index: 2; border-radius: 14%;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; outline: none;
+}
+.chip-grab:focus-visible { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent); }
+.is-dragging .chip-grab, .chip-dragging, .chip-dragging * { cursor: grabbing !important; }
+.chip-dragging { user-select: none; -webkit-user-select: none; }

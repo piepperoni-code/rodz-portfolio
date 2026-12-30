@@ -1,0 +1,150 @@
+/* ==========================================================
+   Why me: a bento grid that fills the row, each card with an
+   illustration that plays on hover (or when it scrolls into
+   view on touch screens).
+   ========================================================== */
+.why-grid {
+  --y: #ffd43b; --pk: #f07aa8; --bl: #4c9eeb; --pu: #a07cf0; --mu: #3a404d;
+  display: grid; gap: 18px; grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .why-grid { grid-template-columns: repeat(2, 1fr); grid-template-areas: "a a" "b c" "d e"; }
+}
+@media (min-width: 1024px) {
+  .why-grid { grid-template-columns: repeat(3, 1fr); grid-template-areas: "a a b" "c d e"; }
+}
+@media (min-width: 640px) {
+  .wcard--a { grid-area: a; } .wcard--b { grid-area: b; } .wcard--c { grid-area: c; }
+  .wcard--d { grid-area: d; } .wcard--e { grid-area: e; }
+}
+
+.wcard {
+  position: relative; display: flex; flex-direction: column; gap: 18px; padding: 22px;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 22px;
+  overflow: hidden; outline: none; cursor: default;
+  transition: border-color 400ms var(--ease-out), translate 500ms var(--ease-out), box-shadow 500ms var(--ease-out);
+}
+.wcard::before { /* soft light that follows the pointer */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 212, 59, .09), transparent 60%);
+  transition: opacity 400ms var(--ease-out);
+}
+.wcard.is-on { border-color: color-mix(in srgb, var(--y) 45%, var(--color-border)); translate: 0 -4px; box-shadow: 0 24px 50px -24px rgba(0, 0, 0, .8); }
+.wcard.is-on::before { opacity: 1; }
+.wcard:focus-visible { box-shadow: 0 0 0 3px var(--color-accent-glow); }
+.wcard h3 { margin: 0 0 8px; }
+.wcard p { margin: 0; }
+.wcard__tag {
+  display: inline-block; margin-bottom: 12px; padding: 5px 10px; border-radius: 999px;
+  font: 500 var(--text-xs)/1 var(--font-mono); color: var(--y); background: var(--color-accent-soft);
+}
+.wcard__art {
+  position: relative; display: block; height: 136px; flex: none; border-radius: 14px; overflow: hidden;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .07) 1px, transparent 1.2px) 0 0 / 14px 14px,
+    var(--color-surface-2);
+}
+.wcard__art svg { display: block; width: 100%; height: 100%; padding: 8px 6px; overflow: visible; }
+@media (min-width: 640px) {
+  .wcard--a { flex-direction: row; align-items: center; gap: 28px; }
+  .wcard--a .wcard__art { flex: 1.15; align-self: stretch; height: auto; min-height: 230px; }
+  .wcard--a .wcard__txt { flex: 1; }
+  .wcard--a h3 { font-size: clamp(1.4rem, 2.2vw, 1.8rem); }
+}
+.wcard--a .wcard__art { min-height: 200px; }
+@media (max-width: 639px) { .wcard--a .wcard__art { height: 200px; } }
+
+.why-grid svg * { transition: all 600ms var(--ease-out); }
+
+/* ---------- A: wireframe that turns into a real page ---------- */
+.wa-win { fill: #141519; stroke: var(--color-border); stroke-width: 1.5; }
+.wa-dot { fill: var(--mu); }
+.wcard.is-on .wa-dot:nth-of-type(1) { fill: #ff6b6b; }
+.wcard.is-on .wa-dot:nth-of-type(2) { fill: var(--y); }
+.wcard.is-on .wa-dot:nth-of-type(3) { fill: #3ddc84; }
+.wa-sep { stroke: var(--color-border); stroke-width: 1.5; }
+.wa-b { fill: transparent; stroke: #4a5160; stroke-width: 1.5; stroke-dasharray: 5 4; }
+.wcard.is-on .wa-b { stroke-dasharray: 0 0; stroke: transparent; }
+.wcard.is-on .wa-hd { fill: var(--y); transition-delay: 60ms; }
+.wcard.is-on .wa-img { fill: color-mix(in srgb, var(--pk) 70%, #1b1f27); transition-delay: 180ms; }
+.wcard.is-on .wa-ln { fill: color-mix(in srgb, var(--bl) 55%, #1b1f27); }
+.wcard.is-on .wa-ln:nth-of-type(4) { transition-delay: 260ms; }
+.wcard.is-on .wa-ln:nth-of-type(5) { transition-delay: 320ms; }
+.wcard.is-on .wa-ln:nth-of-type(6) { transition-delay: 380ms; }
+.wcard.is-on .wa-ln:nth-of-type(7) { transition-delay: 440ms; }
+.wcard.is-on .wa-btn { fill: var(--pu); transition-delay: 520ms; }
+.wa-code { opacity: 0; transform: translate(14px, 8px); }
+.wa-code rect { fill: #0b0d12; stroke: var(--y); stroke-width: 1.5; }
+.wa-code text { fill: var(--y); font: 700 13px/1 var(--font-mono); text-anchor: middle; }
+.wcard.is-on .wa-code { opacity: 1; transform: none; transition-delay: 620ms; }
+.wa-cur { fill: #f3f4f6; stroke: #0b0d12; stroke-width: 1.2; transform: translate(206px, 98px); animation: wa-idle 3.6s ease-in-out infinite alternate; }
+.wcard.is-on .wa-cur { animation: wa-tour 2.4s var(--ease-out) forwards; }
+@keyframes wa-idle { from { transform: translate(206px, 98px); } to { transform: translate(196px, 92px); } }
+@keyframes wa-tour {
+  0% { transform: translate(206px, 98px); }
+  30% { transform: translate(70px, 58px); }
+  55% { transform: translate(78px, 110px); }
+  80% { transform: translate(168px, 128px) scale(.9); }
+  100% { transform: translate(168px, 128px); }
+}
+
+/* ---------- B: the missing piece drops in ---------- */
+.wb-pc { fill: #2a303c; stroke: #3a4150; stroke-width: 1.2; }
+.wb-slot { fill: none; stroke: #59606e; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.wb-p { fill: var(--y); }
+.wb-mv { transform: translate(34px, -50px) rotate(-14deg); transform-box: fill-box; transform-origin: center; }
+.wb-bob { animation: bob-y 2.6s ease-in-out infinite alternate; }
+.wcard.is-on .wb-mv { transform: none; transition: transform 700ms cubic-bezier(.34, 1.56, .64, 1); }
+.wcard.is-on .wb-bob { animation: none; }
+.wcard.is-on .wb-pc { fill: color-mix(in srgb, var(--y) 30%, #2a303c); transition-delay: 600ms; }
+@keyframes bob-y { from { transform: translateY(0); } to { transform: translateY(-6px); } }
+
+/* ---------- C: the lens finds the one square that's off ---------- */
+.wc-grid rect { fill: #2a303c; }
+.wc-off { fill: var(--pk); transform: translate(4px, 3px) rotate(14deg); transform-box: fill-box; transform-origin: center; }
+.wcard.is-on .wc-off { fill: var(--y); transform: none; transition-delay: 500ms; }
+.wc-lens { transform: translate(54px, 64px); }
+.wc-lens circle { fill: rgba(255, 255, 255, .06); stroke: #f3f4f6; stroke-width: 3; }
+.wc-lens line { stroke: #f3f4f6; stroke-width: 5; stroke-linecap: round; }
+.wc-drift { animation: wc-drift 4s ease-in-out infinite alternate; }
+.wcard.is-on .wc-lens { transform: translate(103px, 49px); transition-duration: 700ms; }
+.wcard.is-on .wc-drift { animation: none; }
+@keyframes wc-drift { from { transform: translate(0, 0); } to { transform: translate(18px, -14px); } }
+
+/* ---------- D: the switch turns on, the gear speeds up ---------- */
+.wd-gear { transform-box: fill-box; transform-origin: center; animation: spin 9s linear infinite; }
+.wcard.is-on .wd-gear { animation-duration: 2.2s; }
+.wd-teeth { fill: none; stroke: #59606e; stroke-width: 9; stroke-dasharray: 7 4.2; }
+.wd-hub { fill: none; stroke: #59606e; stroke-width: 4; }
+.wcard.is-on .wd-teeth, .wcard.is-on .wd-hub { stroke: var(--bl); }
+.wd-track { fill: #2a303c; stroke: #3a4150; stroke-width: 1.2; }
+.wd-knob { fill: #9aa1ad; }
+.wcard.is-on .wd-track { fill: var(--y); stroke: var(--y); }
+.wcard.is-on .wd-knob { fill: #14120a; transform: translateX(24px); }
+.wd-chk { fill: none; stroke: #3ddc84; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 32; stroke-dashoffset: 32; }
+.wcard.is-on .wd-chk { stroke-dashoffset: 0; transition-delay: 350ms; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- E: the bars climb ---------- */
+.we-base { stroke: #3a4150; stroke-width: 2; stroke-linecap: round; }
+.we-bar { fill: #2a303c; transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(calc(.25 + var(--i) * .16)); }
+.wcard.is-on .we-bar { fill: var(--pu); transform: scaleY(calc(.45 + var(--i) * .185)); transition-delay: calc(var(--i) * 90ms); }
+.wcard.is-on .we-bar[style*="--i:3"] { fill: var(--y); }
+.we-up { fill: none; stroke: var(--y); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 110; stroke-dashoffset: 110; }
+.wcard.is-on .we-up { stroke-dashoffset: 0; transition-delay: 350ms; }
+.we-star { fill: var(--y); transform-box: fill-box; transform-origin: center; transform: scale(0) rotate(-60deg); }
+.wcard.is-on .we-star { transform: scale(1) rotate(0); transition: transform 600ms cubic-bezier(.34, 1.56, .64, 1) 700ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .why-grid svg *, .wcard { transition: none !important; animation: none !important; }
+}
+
+/* phones: big card on top, the four small ones in a 2 x 2 grid */
+@media (max-width: 639px) {
+  .why-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .wcard--a { grid-column: 1 / -1; }
+  .wcard:not(.wcard--a) { padding: 14px; gap: 12px; border-radius: 18px; }
+  .wcard:not(.wcard--a) .wcard__art { height: 92px; border-radius: 11px; }
+  .wcard:not(.wcard--a) h3 { font-size: 1rem; line-height: 1.25; }
+  .wcard:not(.wcard--a) p { font-size: var(--text-sm); line-height: 1.5; }
+}

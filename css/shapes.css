@@ -1,0 +1,42 @@
+/* ---------- Background accent shapes: docked to the edges ----------
+   One circuit motif per section, fixed in place (no floating, no scroll
+   drift) and running off one edge of its section: top, bottom or side.
+   Neighbouring sections use different edges, so two shapes never meet, and
+   the left strip under the side menu is kept clear. */
+.shape, .shape img, .shape img.float { animation: none !important; }
+.shape img { opacity: .5; will-change: auto; }
+.shape { width: 280px; top: auto; right: auto; bottom: auto; left: auto; }
+
+/* About: parallel lines running off the right side */
+#about .shape    { right: 0; top: 30%; }
+#about .shape img { transform: translateX(42%); }
+/* Services: nested corners coming down from the top edge */
+#services .shape { top: 0; left: 18%; }
+#services .shape img { transform: translateY(-36%) rotate(180deg); }
+/* Work: nested corners tucked into the bottom-right corner */
+#work .shape     { right: 0; bottom: 0; }
+#work .shape img { transform: translate(34%, 34%); }
+/* Skills: a ladder rising from the bottom edge */
+#skills .shape   { bottom: 0; left: 30%; }
+#skills .shape img { transform: translateY(44%); }
+/* Process: a chip half off the right side */
+#process .shape  { right: 0; top: 16%; }
+#process .shape img { transform: translateX(50%); }
+/* Why me: a ladder hanging from the top edge */
+#why .shape      { top: 0; left: 60%; }
+#why .shape img  { transform: translateY(-46%); }
+/* Contact: parallel lines running off the right side, low down */
+#contact .shape  { right: 0; bottom: 10%; }
+#contact .shape img { transform: translateX(42%) scaleY(-1); }
+
+@media (min-width: 1024px) {
+  .shape { width: 440px; }
+  #process .shape, #skills .shape, #why .shape { width: 400px; }
+}
+/* the side menu shows from 1200px: keep the left strip it sits on clear */
+@media (min-width: 1200px) {
+  .shapes {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, transparent 110px, #000 260px);
+            mask-image: linear-gradient(to right, transparent 0, transparent 110px, #000 260px);
+  }
+}

@@ -1,0 +1,6 @@
+/* Custom cursor (mouse and trackpad only; js/cursor.js): lock-on brackets with
+   a crackling spark trail, drawn on one see-through canvas over the page.
+   Over text fields the normal cursor comes back. */
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor input:not([type="checkbox"]):not([type="radio"]), .has-cursor textarea, .has-cursor select { cursor: text !important; }
+.cur-cv { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 10001; pointer-events: none; }

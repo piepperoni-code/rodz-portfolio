@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none" aria-hidden="true" focusable="false">
+  <style>
+    .t{stroke:#ffd43b;stroke-opacity:.5;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .v{stroke:#ffd43b;stroke-opacity:.8;stroke-width:3;fill:#0c0d0f}
+    .p{stroke:#fff3b0;stroke-width:4;stroke-linecap:round;stroke-dasharray:5 95;animation:run 3.6s linear infinite}
+    .p2{animation-delay:-1.2s}.p3{animation-delay:-2.4s}.p4{animation-delay:-.6s}
+    @keyframes run{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+    @media (prefers-reduced-motion:reduce){.p{animation:none;opacity:0}}
+  </style>
+  <path class="t" d="M70.0 140.0H250.0L400.0 290.0H540.0"/><path class="p p" pathLength="100" d="M70.0 140.0H250.0L400.0 290.0H540.0"/>
+  <circle class="v" cx="70.0" cy="140.0" r="8"/>
+  <circle class="v" cx="540.0" cy="290.0" r="8"/>
+  <path class="t" d="M96.0 174.0H235.9L385.9 324.0H510.0"/><path class="p p2" pathLength="100" d="M96.0 174.0H235.9L385.9 324.0H510.0"/>
+  <circle class="v" cx="96.0" cy="174.0" r="8"/>
+  <circle class="v" cx="510.0" cy="324.0" r="8"/>
+  <path class="t" d="M122.0 208.0H221.8L371.8 358.0H480.0"/><path class="p p3" pathLength="100" d="M122.0 208.0H221.8L371.8 358.0H480.0"/>
+  <circle class="v" cx="122.0" cy="208.0" r="8"/>
+  <circle class="v" cx="480.0" cy="358.0" r="8"/>
+  <path class="t" d="M148.0 242.0H207.8L357.8 392.0H450.0"/><path class="p p4" pathLength="100" d="M148.0 242.0H207.8L357.8 392.0H450.0"/>
+  <circle class="v" cx="148.0" cy="242.0" r="8"/>
+  <circle class="v" cx="450.0" cy="392.0" r="8"/>
+  <path class="t" d="M174.0 276.0H193.7L343.7 426.0H420.0"/><path class="p p" pathLength="100" d="M174.0 276.0H193.7L343.7 426.0H420.0"/>
+  <circle class="v" cx="174.0" cy="276.0" r="8"/>
+  <circle class="v" cx="420.0" cy="426.0" r="8"/>
+</svg>

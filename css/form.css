@@ -1,0 +1,101 @@
+/* ==========================================================
+   Contact form: a glass card with a slowly turning gold edge,
+   choice chips, floating labels, a glow on the field in use,
+   a tick on fields that are filled in correctly, and a send
+   button with an arrow that flies off.
+   ========================================================== */
+@property --fa { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.form-card {
+  position: relative; isolation: isolate;
+  background: linear-gradient(160deg, rgba(32, 34, 39, .72), rgba(20, 21, 25, .82));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border: 1px solid transparent; border-radius: 26px;
+}
+.form-card::before {   /* the turning gold edge */
+  content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; padding: 1px;
+  background: conic-gradient(from var(--fa), rgba(255, 212, 59, .05), rgba(255, 212, 59, .55) 12%, rgba(255, 212, 59, .05) 30%, rgba(255, 255, 255, .08) 55%, rgba(255, 212, 59, .05) 80%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: fedge 9s linear infinite;
+}
+.form-card:focus-within::before { animation-duration: 4s; background: conic-gradient(from var(--fa), rgba(255, 212, 59, .15), rgba(255, 212, 59, .9) 12%, rgba(255, 212, 59, .15) 30%, rgba(255, 255, 255, .12) 55%, rgba(255, 212, 59, .15) 80%); }
+@keyframes fedge { to { --fa: 360deg; } }
+
+.fhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.fhead__title { margin: 0; font: 600 1.2rem/1.2 var(--font-heading); }
+.fhead__status { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: rgba(61, 220, 132, .1); color: #8ff0b5; font: 500 var(--text-xs)/1 var(--font-mono); }
+.fhead__status i { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61, 220, 132, .6); animation: live 2s ease-out infinite; }
+@keyframes live { 70% { box-shadow: 0 0 0 7px rgba(61, 220, 132, 0); } 100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); } }
+
+/* choice chips */
+.fgroup { border: 0; margin: 0 0 22px; padding: 0; min-width: 0; }
+.fgroup legend { padding: 0; margin-bottom: 10px; font-size: var(--text-sm); font-weight: 500; }
+.fgroup legend span { margin-left: 6px; color: var(--color-text-muted); font-weight: 400; font-size: var(--text-xs); }
+.picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick { position: relative; cursor: pointer; }
+.pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.pick span {
+  display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 15px; border-radius: 999px;
+  background: rgba(255, 255, 255, .03); border: 1px solid var(--color-border); color: var(--color-text-muted);
+  font-size: var(--text-sm); transition: background-color 250ms var(--ease-out), border-color 250ms var(--ease-out), color 250ms, scale 250ms var(--ease-out), box-shadow 300ms var(--ease-out);
+}
+.pick span::before { content: ""; width: 0; height: 12px; margin-right: -7px; background: no-repeat center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%2314120a' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); transition: width 250ms var(--ease-out), margin 250ms var(--ease-out); }
+.pick:hover span { border-color: rgba(255, 212, 59, .5); color: var(--color-text); }
+.pick input:checked + span { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-on-accent); font-weight: 500; box-shadow: 0 6px 20px -6px rgba(255, 212, 59, .55); }
+.pick input:checked + span::before { width: 12px; margin-right: 0; }
+.pick input:focus-visible + span { box-shadow: 0 0 0 3px var(--color-accent-glow); }
+.pick:active span { scale: .96; }
+/* the timeline choice reads as one segmented control */
+.picks--seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 16px; background: rgba(0, 0, 0, .25); border: 1px solid var(--color-border); }
+.picks--seg .pick span { width: 100%; justify-content: center; text-align: center; border-color: transparent; border-radius: 12px; background: transparent; padding: 0 8px; white-space: nowrap; }
+.picks--seg .pick span::before { display: none; }
+@media (max-width: 359px) { .picks--seg { grid-template-columns: 1fr; } }
+
+/* floating-label fields */
+.frow { display: grid; gap: 0 14px; }
+@media (min-width: 560px) { .frow { grid-template-columns: 1fr 1fr; } }
+.fx { position: relative; display: block; margin-bottom: 18px; }
+.fx input, .fx textarea {
+  display: block; width: 100%; height: 58px; padding: 24px 44px 8px 16px; border-radius: 16px;
+  background: rgba(0, 0, 0, .28); border: 1px solid var(--color-border); color: var(--color-text);
+  font: 400 var(--text-base)/1.4 var(--font-body);
+  transition: border-color 250ms var(--ease-out), box-shadow 300ms var(--ease-out), background-color 250ms;
+}
+.fx textarea { height: auto; min-height: 150px; padding-top: 30px; padding-bottom: 30px; resize: vertical; }
+.fx label {
+  position: absolute; left: 17px; top: 19px; pointer-events: none; transform-origin: 0 0;
+  color: var(--color-text-muted); font-size: var(--text-base);
+  transition: transform 250ms var(--ease-out), color 250ms;
+}
+.fx input:focus + label, .fx input:not(:placeholder-shown) + label,
+.fx textarea:focus + label, .fx textarea:not(:placeholder-shown) + label { transform: translateY(-11px) scale(.76); color: var(--color-accent); }
+.fx input:not(:focus):not(:placeholder-shown) + label, .fx textarea:not(:focus):not(:placeholder-shown) + label { color: var(--color-text-muted); }
+.fx input:hover, .fx textarea:hover { border-color: #4a4d55; }
+.fx input:focus, .fx textarea:focus { outline: none; border-color: var(--color-accent); background: rgba(255, 212, 59, .035); box-shadow: 0 0 0 4px rgba(255, 212, 59, .1), 0 10px 30px -12px rgba(255, 212, 59, .35); }
+.fx input[aria-invalid="true"], .fx textarea[aria-invalid="true"] { border-color: var(--color-error-border); }
+.fx input[aria-invalid="true"]:focus, .fx textarea[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px var(--color-error-shadow); }
+.fx input[aria-invalid="true"] + label, .fx textarea[aria-invalid="true"] + label { color: var(--color-error-text); }
+.fx__ok { position: absolute; right: 16px; top: 19px; width: 20px; height: 20px; fill: none; stroke: #3ddc84; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 400ms var(--ease-out); pointer-events: none; }
+.fx.is-valid .fx__ok { stroke-dashoffset: 0; }
+.fx__count { position: absolute; right: 14px; bottom: 10px; font: 400 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); pointer-events: none; }
+.fx__count.is-near { color: var(--color-accent); }
+.fx .field__error { margin-top: 8px; }
+
+/* send button: the arrow flies off on hover, the button glows */
+.fsend { position: relative; overflow: hidden; height: 58px; border-radius: 16px; gap: 10px; font-size: var(--text-base); }
+.fsend__arrow { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate 400ms var(--ease-out); }
+.fsend:hover .fsend__arrow { animation: fly .7s var(--ease-out); }
+@keyframes fly { 0% { translate: 0 0; } 45% { translate: 30px 0; opacity: 0; } 46% { translate: -30px 0; opacity: 0; } 100% { translate: 0 0; opacity: 1; } }
+.fsend::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .45) 50%, transparent 65%); translate: -120% 0; transition: translate 0s; pointer-events: none; }
+.fsend:hover::after { translate: 120% 0; transition: translate .9s var(--ease-out); }
+.fsend.is-loading .fsend__arrow { display: none; }
+.fnote { margin: 12px 0 0; text-align: center; font-size: var(--text-xs); color: var(--color-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .form-card::before, .fhead__status i, .fsend:hover .fsend__arrow { animation: none; }
+  .fsend::after { display: none; }
+}
+
+/* contact reveal: the current that traces round the form card as it opens */
+.creveal-edge { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.creveal-edge rect { fill: none; stroke: #ffd43b; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px rgba(255, 212, 59, .8)); }
+@media (prefers-reduced-motion: reduce) { .creveal-edge { display: none; } }

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="ab-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#FFD43B" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#FFD43B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ab-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="ab-mask"><rect width="800" height="1000" fill="url(#ab-fade)"/></mask>
+    <pattern id="ab-dots" width="32" height="32" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2" fill="#FFD43B" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="1000" fill="#1F232C"/>
+
+  <!-- faint grid, fading upward -->
+  <g mask="url(#ab-mask)" stroke="#2A2F3A" stroke-width="1.5">
+    <path d="M0 100H800M0 200H800M0 300H800M0 400H800M0 500H800M0 600H800M0 700H800M0 800H800M0 900H800"/>
+    <path d="M100 0V1000M200 0V1000M300 0V1000M400 0V1000M500 0V1000M600 0V1000M700 0V1000"/>
+  </g>
+
+  <!-- soft glow -->
+  <circle cx="400" cy="480" r="340" fill="url(#ab-halo)"/>
+
+  <!-- concentric rings (centre kept clear for the AM initials) -->
+  <circle cx="400" cy="480" r="120" stroke="#FFD43B" stroke-opacity="0.55" stroke-width="3"/>
+  <circle cx="400" cy="480" r="200" stroke="#FFD43B" stroke-opacity="0.3" stroke-width="2" stroke-dasharray="6 14"/>
+  <circle cx="400" cy="480" r="290" stroke="#2A2F3A" stroke-width="2"/>
+
+  <!-- arch shape with a yellow echo outline -->
+  <path d="M120 1000V640a280 280 0 0 1 560 0v360z" fill="#171A21" fill-opacity="0.85"/>
+  <path d="M120 1000V640a280 280 0 0 1 560 0v360" stroke="#FFD43B" stroke-opacity="0.5" stroke-width="3" transform="translate(0 -16)"/>
+
+  <!-- accents -->
+  <path d="M130 250l62 106H68z" fill="#FFD43B" fill-opacity="0.14" stroke="#FFD43B" stroke-opacity="0.5" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="540" y="90" width="190" height="190" fill="url(#ab-dots)"/>
+  <rect x="90" y="760" width="110" height="110" rx="24" fill="#FFD43B" fill-opacity="0.1" stroke="#FFD43B" stroke-opacity="0.4" stroke-width="2" transform="rotate(12 145 815)"/>
+  <circle cx="640" cy="560" r="9" fill="#FFD43B"/>
+  <circle cx="150" cy="620" r="5" fill="#FFD43B" fill-opacity="0.6"/>
+  <g stroke="#FFD43B" stroke-opacity="0.7" stroke-width="3" stroke-linecap="round">
+    <path d="M660 700v36M642 718h36"/>
+  </g>
+</svg>

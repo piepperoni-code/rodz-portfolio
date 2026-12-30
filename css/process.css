@@ -1,0 +1,191 @@
+/* ==========================================================
+   Process: a stepper. The rail shows the five steps and how
+   far along we are; the stage shows one step at a time with
+   its own animated picture. It walks itself through the steps
+   while in view (the ring on the current step is its timer).
+   ========================================================== */
+.proc { --y: #ffd43b; --pk: #f07aa8; --bl: #4c9eeb; --pu: #a07cf0; --gr: #3ddc84; --dwell: 4s; }
+
+/* ---------- rail ---------- */
+.proc__rail { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 26px; }
+.proc__track { position: absolute; left: 10%; right: 10%; top: 26px; height: 3px; border-radius: 3px; background: var(--color-border); }
+.proc__fill { position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); border-radius: inherit; background: linear-gradient(90deg, var(--y), #ffe27a); box-shadow: 0 0 14px rgba(255, 212, 59, .5); transition: width 700ms var(--ease-out); }
+.proc__step {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 0 4px; border: 0; background: none; color: var(--color-text-muted); cursor: pointer;
+  font: 500 var(--text-sm)/1.2 var(--font-body); -webkit-tap-highlight-color: transparent;
+}
+.proc__node {
+  position: relative; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
+  background: var(--color-surface); border: 2px solid var(--color-border);
+  transition: border-color 400ms var(--ease-out), background-color 400ms var(--ease-out), scale 450ms var(--ease-out), box-shadow 450ms var(--ease-out);
+}
+.proc__num { font: 600 var(--text-sm)/1 var(--font-mono); transition: opacity 300ms, scale 300ms; }
+.proc__tick { position: absolute; width: 22px; height: 22px; fill: none; stroke: #14120a; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 450ms var(--ease-out) 120ms; }
+.proc__ring { position: absolute; left: 50%; top: 50%; width: calc(100% + 18px); height: calc(100% + 18px); translate: -50% -50%; fill: none; stroke: var(--y); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 132; stroke-dashoffset: 132; opacity: 0; pointer-events: none; }
+.proc__name { transition: color 300ms; }
+.proc__step:hover .proc__node { border-color: color-mix(in srgb, var(--y) 55%, var(--color-border)); scale: 1.06; }
+.proc__step:hover .proc__name { color: var(--color-text); }
+.proc__step:focus-visible { outline: none; }
+.proc__step:focus-visible .proc__node { box-shadow: 0 0 0 4px var(--color-accent-glow); }
+/* done */
+.proc__step.is-done .proc__node { background: var(--y); border-color: var(--y); }
+.proc__step.is-done .proc__num { opacity: 0; scale: .5; }
+.proc__step.is-done .proc__tick { stroke-dashoffset: 0; }
+/* current */
+.proc__step[aria-selected="true"] { color: var(--color-text); }
+.proc__step[aria-selected="true"] .proc__node {
+  border-color: var(--y); background: color-mix(in srgb, var(--y) 14%, var(--color-surface)); scale: 1.12;
+  box-shadow: 0 0 0 6px rgba(255, 212, 59, .1), 0 0 28px rgba(255, 212, 59, .25);
+}
+.proc__step[aria-selected="true"] .proc__num { color: var(--y); }
+.proc__step[aria-selected="true"] .proc__ring { opacity: 1; animation: proc-ring var(--dwell) linear forwards; }
+.proc.is-paused .proc__ring, .proc:not(.is-auto) .proc__ring { animation-play-state: paused; }
+.proc:not(.is-auto) .proc__ring { opacity: 0 !important; }
+@keyframes proc-ring { to { stroke-dashoffset: 0; } }
+
+/* ---------- stage ---------- */
+.proc__stage {
+  display: grid; overflow: hidden; border-radius: 24px;
+  background: var(--color-surface); border: 1px solid var(--color-border);
+  touch-action: pan-y;
+}
+.proc__panel {
+  grid-area: 1 / 1; display: grid; gap: 22px; padding: 22px; align-items: center;
+  opacity: 0; visibility: hidden; translate: calc(var(--dir, 1) * 40px) 0;
+  transition: opacity 450ms var(--ease-out), translate 600ms var(--ease-out), visibility 0s 600ms;
+}
+.proc__panel.is-active { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 500ms var(--ease-out) 120ms, translate 650ms var(--ease-out) 80ms, visibility 0s; }
+.proc__panel.is-leaving { translate: calc(var(--dir, 1) * -40px) 0; }
+@media (min-width: 768px) {
+  .proc__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 40px; padding: 30px 40px 30px 30px; }
+}
+.proc__art {
+  display: grid; place-items: center; aspect-ratio: 22 / 15; border-radius: 18px;
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .07) 1px, transparent 1.2px) 0 0 / 14px 14px,
+    radial-gradient(circle at 50% 60%, rgba(255, 212, 59, .07), transparent 65%),
+    var(--color-surface-2);
+}
+.proc__art svg { width: 88%; height: 88%; overflow: visible; }
+.proc__kicker { margin: 0 0 8px; font: 500 var(--text-xs)/1 var(--font-mono); color: var(--y); letter-spacing: .06em; text-transform: uppercase; }
+.proc__body h3 { margin: 0 0 12px; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.15; }
+.proc__body > .muted { margin: 0 0 20px; line-height: 1.65; }
+.proc__get { margin: 0 0 10px; font: 600 var(--text-xs)/1 var(--font-mono); color: var(--color-text-muted); text-transform: uppercase; letter-spacing: .08em; }
+.proc__body ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.proc__body li {
+  position: relative; padding: 10px 14px 10px 40px; border-radius: 12px; background: var(--color-surface-2);
+  border: 1px solid var(--color-border); font-size: var(--text-sm);
+  opacity: 0; translate: 0 10px; transition: opacity 400ms var(--ease-out), translate 500ms var(--ease-out);
+}
+.proc__body li::before {
+  content: ""; position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 4px;
+  background: var(--y) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2314120a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+.proc__panel.is-active li { opacity: 1; translate: 0 0; }
+.proc__panel.is-active li:nth-child(1) { transition-delay: 450ms; }
+.proc__panel.is-active li:nth-child(2) { transition-delay: 600ms; }
+
+/* ---------- controls ---------- */
+.proc__nav { display: flex; justify-content: center; gap: 10px; margin-top: 18px; }
+.proc__nav button {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
+  border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-text); cursor: pointer;
+  transition: border-color 300ms var(--ease-out), background-color 300ms var(--ease-out), color 300ms;
+}
+.proc__nav button:hover { border-color: var(--y); background: var(--y); color: #14120a; }
+.proc__nav button:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--color-accent-glow); }
+.proc__nav svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.proc__play .i-play { display: none; fill: currentColor; stroke: none; }
+.proc.is-paused .proc__play .i-play, .proc:not(.is-auto) .proc__play .i-play { display: block; }
+.proc.is-paused .proc__play .i-pause, .proc:not(.is-auto) .proc__play .i-pause { display: none; }
+
+/* phones: smaller nodes, short names */
+@media (max-width: 639px) {
+  .proc__node { width: 44px; height: 44px; }
+  .proc__track { top: 21px; }
+  .proc__step { font-size: var(--text-xs); gap: 8px; }
+  .proc__panel { padding: 16px; gap: 16px; }
+}
+
+/* without the script, show every step */
+.proc:not(.is-ready) .proc__panel { opacity: 1; visibility: visible; translate: none; grid-area: auto; }
+.proc:not(.is-ready) .proc__panel li { opacity: 1; translate: none; }
+.proc:not(.is-ready) .proc__rail, .proc:not(.is-ready) .proc__nav { display: none; }
+
+/* ======================= illustrations ======================= */
+.proc__art svg * { transition: all 600ms var(--ease-out); }
+.proc__panel:not(.is-active) .proc__art svg * { transition: none; }
+
+/* 1 · two chat bubbles, then a light bulb */
+.pa1-b1 rect:first-child, .pa1-b1 > path { fill: #2a303c; }
+.pa1-b2 rect:first-child, .pa1-b2 > path { fill: color-mix(in srgb, var(--bl) 45%, #1b1f27); }
+.pa-t { fill: rgba(255, 255, 255, .55); }
+.pa1-b1, .pa1-b2 { opacity: 0; transform: translateY(12px) scale(.9); transform-box: fill-box; transform-origin: 20% 100%; }
+.pa1-bulb circle { fill: #2a303c; stroke: #59606e; stroke-width: 2; }
+.pa1-bulb > path:not(.pa1-ray) { fill: none; stroke: #59606e; stroke-width: 3; stroke-linecap: round; }
+.pa1-ray { fill: none; stroke: var(--y); stroke-width: 3; stroke-linecap: round; opacity: 0; }
+.is-active .pa1-b1 { opacity: 1; transform: none; transition-delay: 200ms; }
+.is-active .pa1-b2 { opacity: 1; transform: none; transition-delay: 900ms; }
+.is-active .pa1-bulb circle { fill: var(--y); stroke: var(--y); transition-delay: 1600ms; filter: drop-shadow(0 0 10px rgba(255, 212, 59, .6)); }
+.is-active .pa1-ray { opacity: 1; transition-delay: 1750ms; animation: pa-flick 1.6s ease-in-out 2.4s infinite alternate; }
+@keyframes pa-flick { to { opacity: .35; } }
+
+/* 2 · a wireframe sketched by a pen */
+.pa2-f { fill: #141519; stroke: var(--color-border); stroke-width: 1.5; }
+.pa2-d { fill: none; stroke: var(--pk); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260; stroke-dashoffset: 260; }
+.is-active .pa2-d { stroke-dashoffset: 0; transition: stroke-dashoffset 900ms var(--ease-out); }
+.is-active .pa2-d:nth-of-type(2) { transition-delay: 150ms; }
+.is-active .pa2-d:nth-of-type(3) { transition-delay: 600ms; }
+.is-active .pa2-d:nth-of-type(4) { transition-delay: 1000ms; }
+.is-active .pa2-d:nth-of-type(5) { transition-delay: 1400ms; stroke: var(--y); }
+.pa2-pen path:first-child { fill: var(--y); }
+.pa2-pen path:last-child { stroke: var(--y); stroke-width: 2.5; stroke-linecap: round; }
+.pa2-pen { transform: translate(196px, 0px); opacity: 0; }
+.is-active .pa2-pen { opacity: 1; animation: pa2-pen 2.6s var(--ease-out) forwards; }
+@keyframes pa2-pen {
+  0% { transform: translate(72px, 28px); } 25% { transform: translate(126px, 56px); }
+  50% { transform: translate(196px, 72px); } 75% { transform: translate(126px, 108px); }
+  100% { transform: translate(178px, 80px); }
+}
+
+/* 3 · code typing in */
+.pa3-w { fill: #141519; stroke: var(--color-border); stroke-width: 1.5; }
+.pa3-dt { fill: #3a404d; }
+.pa3-l { width: 0; fill: var(--y); }
+.pa3-l--b { fill: var(--bl); } .pa3-l--p { fill: var(--pu); }
+.is-active .pa3-l { width: var(--w); transition: width 500ms steps(8) calc(250ms + var(--i) * 420ms); }
+.pa3-cur { fill: var(--color-text); animation: pa-blink 1s steps(1) infinite; }
+@keyframes pa-blink { 50% { opacity: 0; } }
+
+/* 4 · checked on desktop and mobile */
+.pa4-s { fill: #141519; stroke: #59606e; stroke-width: 2; stroke-linejoin: round; }
+.pa4-in { fill: none; stroke: #3a404d; stroke-width: 6; stroke-linecap: round; }
+.pa4-c circle { fill: var(--gr); }
+.pa4-c path { fill: none; stroke: #0b0d12; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pa4-c { opacity: 0; transform: scale(.3); transform-box: fill-box; transform-origin: center; }
+.is-active .pa4-s { stroke: var(--bl); transition-delay: 200ms; }
+.is-active .pa4-in { stroke: color-mix(in srgb, var(--bl) 40%, #2a303c); transition-delay: 400ms; }
+.is-active .pa4-c { opacity: 1; transform: none; transition: opacity 300ms, transform 600ms cubic-bezier(.34, 1.56, .64, 1); }
+.is-active .pa4-c1 { transition-delay: 900ms; }
+.is-active .pa4-c2 { transition-delay: 1300ms; }
+
+/* 5 · lift-off */
+.pa5-st circle { fill: #f3f4f6; opacity: .5; }
+.pa5-ground { stroke: #3a404d; stroke-width: 2; stroke-linecap: round; }
+.pa5-body { fill: #f3f4f6; }
+.pa5-win { fill: var(--bl); stroke: #141519; stroke-width: 3; }
+.pa5-fin { fill: var(--pk); }
+.pa5-flame { fill: var(--y); transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); }
+.pa5-rk { transform: translateY(6px); }
+.is-active .pa5-rk { animation: pa5-up 1.6s cubic-bezier(.5, 0, .3, 1) 400ms forwards, pa5-hover 1.4s ease-in-out 2s infinite alternate; }
+.is-active .pa5-flame { transform: scaleY(1); transition-delay: 300ms; animation: pa5-fl .18s ease-in-out 600ms infinite alternate; }
+.is-active .pa5-st circle { animation: pa-flick 1.2s ease-in-out infinite alternate; }
+@keyframes pa5-up { to { transform: translateY(-14px); } }
+@keyframes pa5-hover { from { transform: translateY(-14px); } to { transform: translateY(-20px); } }
+@keyframes pa5-fl { to { transform: scaleY(.75); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .proc *, .proc *::before { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; }
+  .pa2-d { stroke-dashoffset: 0; } .pa3-l { width: var(--w); } .pa1-b1, .pa1-b2, .pa4-c { opacity: 1; transform: none; }
+}
