@@ -374,27 +374,25 @@
       };
       const data = new FormData(form);
       const payload = {
+        access_key: data.get('access_key'),
         name: data.get('name'),
         email: data.get('email'),
         services: data.getAll('service').join(', ') || 'Not chosen',
         timeline: data.get('timeline') || 'Not chosen',
         message: data.get('message'),
-        _subject: 'New portfolio enquiry from ' + data.get('name'),
-        _replyto: data.get('email'),
-        _template: 'table',
-        _captcha: 'false',
-        _honey: data.get('_honey') || ''
+        subject: 'New portfolio enquiry from ' + data.get('name'),
+        from_name: 'Rodel Rodriguez portfolio',
+        botcheck: !!data.get('botcheck'),
+        _subject: 'New portfolio enquiry from ' + data.get('name')
       };
-      fetch('https://formsubmit.co/ajax/rodz.offbznz@gmail.com', {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       })
         .then((r) => r.json().catch(() => ({})).then((res) => ({ ok: r.ok, res })))
         .then(({ ok, res }) => {
-          const msg = String((res && res.message) || '');
-          if (/activat/i.test(msg)) { done(); showFail(payload, 'The form is almost ready: check rodz.offbznz@gmail.com for the FormSubmit email and click Activate. Until then, you can send this from your email app.'); return; }
-          if (!ok || String(res && res.success) === 'false') throw new Error(msg || 'failed');
+          if (!ok || !res || res.success !== true) throw new Error((res && res.message) || 'failed');
           done();
           form.reset();
           fields.forEach((f) => setError(f, false));
