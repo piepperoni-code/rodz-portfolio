@@ -15,7 +15,7 @@
   root.classList.add('has-cursor');
   const Y = '255,212,59';
   let W = 0, H = 0, dpr = 1;
-  function fit() { dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function fit() { W = innerWidth; H = innerHeight; dpr = Math.max(.5, Math.min(2, window.devicePixelRatio || 1, Math.sqrt(3e6 / (W * H)))); cv.width = W * dpr; cv.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); }
   fit(); window.addEventListener('resize', fit);
 
   const LINK = 'a, button, [role="button"], [role="tab"], label, .pick, .chip, .bub, .skkey__b, summary, select';

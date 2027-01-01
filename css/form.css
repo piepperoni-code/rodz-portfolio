@@ -104,3 +104,9 @@
 .form-card .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .contact__list a, .form-fail a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
 .contact__list a:hover, .form-fail a:hover { text-decoration-thickness: 2px; }
+
+/* send-failed note */
+.form-fail { display: grid; gap: 10px; padding: 14px 16px; margin: 4px 0 14px; border: 1px solid rgba(255,120,90,.45); border-radius: 12px; background: rgba(255,120,90,.08); }
+.form-fail[hidden] { display: none; }
+.form-fail__text { margin: 0; color: #ff9a7f; font-size: .95rem; line-height: 1.5; }
+.form-fail__mail { justify-self: start; color: var(--color-accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

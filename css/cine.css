@@ -98,8 +98,7 @@
 /* ---------------- D · atmosphere ---------------- */
 .fx-grain, .fx-vignette { position: fixed; inset: 0; pointer-events: none; z-index: 9000; }
 .fx-grain {
-  inset: -60px; background: url("../img/fx/grain.png") 0 0 / 200px 200px; opacity: .055; mix-blend-mode: overlay;
-  animation: grain 1s steps(1) infinite;
+  inset: 0; background: url("../img/fx/grain.png") 0 0 / 200px 200px; opacity: .035;
 }
 @keyframes grain {
   0% { transform: translate(0, 0); } 12% { transform: translate(-22px, 14px); } 25% { transform: translate(18px, -26px); }
@@ -110,13 +109,14 @@
 
 /* a slow band of light passes over the hero */
 .hero { isolation: isolate; }
+.hero { overflow-x: clip; }
 .hero::after {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 236, 170, .05) 46%, rgba(255, 236, 170, .09) 50%, rgba(255, 236, 170, .05) 54%, transparent 62%) no-repeat;
-  background-size: 250% 100%; background-position: 140% 0;
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 100%; z-index: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 236, 170, .05) 35%, rgba(255, 236, 170, .09) 50%, rgba(255, 236, 170, .05) 65%, transparent 100%);
+  transform: translateX(-100%); will-change: transform;
   animation: sweep 11s ease-in-out 3.4s infinite;
 }
-@keyframes sweep { 0% { background-position: 140% 0; } 45%, 100% { background-position: -40% 0; } }
+@keyframes sweep { 0% { transform: translateX(-100%); } 45%, 100% { transform: translateX(100%); } }
 
 @media (prefers-reduced-motion: reduce) {
   .fx-grain, .hero::after { animation: none; }

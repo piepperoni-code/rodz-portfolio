@@ -339,6 +339,16 @@
       });
     });
 
+    function showFail(p, text) {
+      if (!fail) return;
+      const t = $('.form-fail__text', fail), a = $('.form-fail__mail', fail);
+      if (t) t.textContent = text || "Your message couldn't be sent from here. You can send it from your email app instead.";
+      if (a) {
+        const body = 'Name: ' + p.name + '\nEmail: ' + p.email + '\nNeeds: ' + p.services + '\nWhen: ' + p.timeline + '\n\n' + p.message;
+        a.href = 'mailto:rodz.offbznz@gmail.com?subject=' + encodeURIComponent(p._subject) + '&body=' + encodeURIComponent(body);
+      }
+      fail.hidden = false;
+    }
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       if (fail) fail.hidden = true;
@@ -380,9 +390,11 @@
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       })
-        .then((r) => r.ok ? r.json() : Promise.reject(r.status))
-        .then((res) => {
-          if (res && String(res.success) === 'false') throw new Error(res.message || 'failed');
+        .then((r) => r.json().catch(() => ({})).then((res) => ({ ok: r.ok, res })))
+        .then(({ ok, res }) => {
+          const msg = String((res && res.message) || '');
+          if (/activat/i.test(msg)) { done(); showFail(payload, 'The form is almost ready: check rodz.offbznz@gmail.com for the FormSubmit email and click Activate. Until then, you can send this from your email app.'); return; }
+          if (!ok || String(res && res.success) === 'false') throw new Error(msg || 'failed');
           done();
           form.reset();
           fields.forEach((f) => setError(f, false));
@@ -393,7 +405,7 @@
             success.focus({ preventScroll: false });
           }
         })
-        .catch(() => { done(); if (fail) fail.hidden = false; });
+        .catch(() => { done(); showFail(payload); });
     });
   }
 

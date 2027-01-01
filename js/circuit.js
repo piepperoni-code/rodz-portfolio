@@ -17,9 +17,11 @@
   new MutationObserver(setPal).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const rnd = (a, b) => a + Math.random() * (b - a);
 
-  function fit(c, ctx) {
-    const d = Math.min(2, window.devicePixelRatio || 1);
+  // pixel budget: big screens (4K) get a lighter canvas instead of 8M+ pixels
+  let Q = 1;   // quality: drops automatically if frames run slow
+  function fit(c, ctx, budget) {
     const w = c.clientWidth, h = c.clientHeight;
+    const d = Math.max(.5, Math.min(2, window.devicePixelRatio || 1, Math.sqrt((budget || 3e6) * Q / Math.max(1, w * h))));
     c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
     return [w, h];
   }
@@ -37,7 +39,7 @@
 
   /* ---------- Hero ---------- */
   const hc = document.querySelector('.circuit'), hero = document.querySelector('.hero');
-  let heroDraw = null;
+  let heroDraw = null, heroRefit = null;
   if (hc && hero) {
     const ctx = hc.getContext('2d');
     let W = 0, H = 0, traces = [], pulses = [], chip = null, glow = 0, mx = -9999, my = -9999, visible = true;
@@ -161,7 +163,8 @@
     let chipTr = [], chipOff = false, chipA = 1;
     function clampT(t, s) { const h = s * .62; return { x: Math.max(h, Math.min(W - h, t.x)), y: Math.max(h + 60, Math.min(H - h, t.y)) }; }
     function build() {
-      [W, H] = fit(hc, ctx);
+      [W, H] = fit(hc, ctx, 3.2e6);
+      heroRefit = () => { [W, H] = fit(hc, ctx, 3.2e6); };
       const n = measure();
       if (!pos) { pos = { x: n.x, y: n.y }; size = n.s; base = n.s; chipTr = chipTraces(base); }
       sizeT = n.s;
@@ -385,7 +388,7 @@
     document.addEventListener('pointerleave', () => { cx = cy = -9999; });
   }
   function buildBg() {
-    [SW, SH] = fit(c, sctx);
+    [SW, SH] = fit(c, sctx, 1.6e6);
     const TH = SH * 2;                                          // a tall strip that repeats as you scroll
     bg = [];
     const n = Math.round(Math.min(26, SW / 60));
@@ -432,13 +435,23 @@
   buildBg();
   window.addEventListener('resize', buildBg);
 
-  let last = 0, running = true;
+  let last = 0, running = true, bgTick = 0, prev = 0, slow = 0, seen = 0, bgEvery = 2;
   function loop(t) {
     if (!running) return;
-    if (t - last > 30) { if (heroDraw) heroDraw(); drawBg(); last = t; }
+    // watch real frame times; on a struggling screen (e.g. 4K) lighten the canvases once or twice
+    if (prev && t - prev < 200) { seen++; if (t - prev > 24) slow++; }
+    prev = t;
+    if (seen >= 90) {
+      if (slow / seen > .4 && Q > .35) {
+        Q *= .55; bgEvery = 3;
+        if (heroRefit) heroRefit(); [SW, SH] = fit(c, sctx, 1.6e6);
+      }
+      seen = slow = 0;
+    }
+    if (t - last > 30) { if (heroDraw) heroDraw(); if (++bgTick % bgEvery === 0) drawBg(); last = t; }
     requestAnimationFrame(loop);
   }
   if (reduce) { if (heroDraw) heroDraw(); drawBg(); window.addEventListener('scroll', drawBg, { passive: true }); }
   else requestAnimationFrame(loop);
-  document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running && !reduce) requestAnimationFrame(loop); });
+  document.addEventListener('visibilitychange', () => { running = !document.hidden; prev = 0; if (running && !reduce) requestAnimationFrame(loop); });
 })();
