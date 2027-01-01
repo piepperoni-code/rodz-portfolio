@@ -99,3 +99,8 @@
 .creveal-edge { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
 .creveal-edge rect { fill: none; stroke: #ffd43b; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 6px rgba(255, 212, 59, .8)); }
 @media (prefers-reduced-motion: reduce) { .creveal-edge { display: none; } }
+
+/* spam trap: hidden from people */
+.form-card .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.contact__list a, .form-fail a { color: var(--color-accent); text-decoration: underline; text-underline-offset: 3px; }
+.contact__list a:hover, .form-fail a:hover { text-decoration-thickness: 2px; }

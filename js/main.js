@@ -355,22 +355,45 @@
         submit.setAttribute('aria-busy', 'true');
         submit.disabled = true;
       }
-      // Sample form: nothing is sent. Swap this timeout for a real request later.
-      setTimeout(() => {
+      const done = () => {
         if (submit) {
           submit.classList.remove('is-loading');
           submit.removeAttribute('aria-busy');
           submit.disabled = false;
         }
-        form.reset();
-        fields.forEach((f) => setError(f, false));
-        if (success) {
-          form.hidden = true;
-          success.hidden = false;
-          success.setAttribute('tabindex', '-1');
-          success.focus({ preventScroll: false });
-        }
-      }, 900);
+      };
+      const data = new FormData(form);
+      const payload = {
+        name: data.get('name'),
+        email: data.get('email'),
+        services: data.getAll('service').join(', ') || 'Not chosen',
+        timeline: data.get('timeline') || 'Not chosen',
+        message: data.get('message'),
+        _subject: 'New portfolio enquiry from ' + data.get('name'),
+        _replyto: data.get('email'),
+        _template: 'table',
+        _captcha: 'false',
+        _honey: data.get('_honey') || ''
+      };
+      fetch('https://formsubmit.co/ajax/rodz.offbznz@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+        .then((res) => {
+          if (res && String(res.success) === 'false') throw new Error(res.message || 'failed');
+          done();
+          form.reset();
+          fields.forEach((f) => setError(f, false));
+          if (success) {
+            form.hidden = true;
+            success.hidden = false;
+            success.setAttribute('tabindex', '-1');
+            success.focus({ preventScroll: false });
+          }
+        })
+        .catch(() => { done(); if (fail) fail.hidden = false; });
     });
   }
 

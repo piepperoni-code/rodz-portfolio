@@ -61,7 +61,6 @@
   <div class="fx-vignette" aria-hidden="true"></div>
 
   <div class="loader" aria-hidden="true"><span class="loader__mark">rr<span class="logo__dot"></span></span></div>
-  <div class="progress" aria-hidden="true"><span></span></div>
 
   <!-- ================= NAV ================= -->
   <header class="nav" id="nav">
@@ -422,7 +421,7 @@
           </li>
 
           <li class="card case reveal" data-category="app software">
-            <div class="case__media"><img class="shot" src="img/work/local-writer.webp" alt="Local Writer summarising meeting notes into bullet points, with Ollama connected on the computer" loading="lazy" decoding="async"><span class="card__label">Local AI · Offline · Recreated view</span></div>
+            <div class="case__media"><img class="shot" src="img/work/local-writer.webp" alt="A person typing on a laptop in a dark room, with a snapshot of Local Writer summarising meeting notes into bullet points" loading="lazy" decoding="async"><span class="card__label">Local AI · Offline · Recreated view</span></div>
             <div class="case__body">
               <h3 class="case__title">Local Writer</h3>
               <p class="case__problem"><b>The problem:</b> online AI writing tools send your text to someone else's server and cost a monthly fee.</p>
@@ -432,7 +431,7 @@
           </li>
 
           <li class="card case reveal" data-category="app software">
-            <div class="case__media"><img class="shot" src="img/work/pc-scheduler.webp" alt="PC scheduler with a box to type a task, example tasks and a calendar" loading="lazy" decoding="async"><span class="card__label">Automation · Personal project</span></div>
+            <div class="case__media"><img class="shot" src="img/work/pc-scheduler.webp" alt="A computer desk lit by a warm lamp at night, with a snapshot of PC Scheduler asking what should happen on your PC, and when" loading="lazy" decoding="async"><span class="card__label">Automation · Personal project</span></div>
             <div class="case__body">
               <h3 class="case__title">PC Scheduler</h3>
               <p class="case__problem"><b>The problem:</b> repeat tasks like checking emails or sending a message at a set time, without handing over passwords.</p>
@@ -446,7 +445,7 @@
           </li>
 
           <li class="card case reveal" data-category="software">
-            <div class="case__media"><img class="shot" src="img/work/rabe-after-dark.webp" alt="Three Rabe After Dark Short thumbnails: Sino Yang Kasama Mo?, Tabi-Tabi Po and Maagang Misa" loading="lazy" decoding="async"><span class="card__label">YouTube channel · AI production</span></div>
+            <div class="case__media"><img class="shot" src="img/work/rabe-after-dark.webp" alt="Rabe After Dark channel banner: the title in twisted letters with a crow, in a haunted forest" loading="lazy" decoding="async"><span class="card__label">YouTube channel · AI production</span></div>
             <div class="case__body">
               <h3 class="case__title">Rabe After Dark</h3>
               <p class="case__problem"><b>The problem:</b> making horror Shorts in Filipino, every night, as one person with no camera crew.</p>
@@ -717,17 +716,15 @@
             </div>
           </div>
           <p class="reveal" style="--i:1">Have a website, a tool or a slow task in mind? Let's bring your vision to life.</p>
-          <!-- PLACEHOLDERS: replace with real details when the client supplies them. -->
-          <ul class="reveal" style="--i:2">
-            <li class="muted">Email: [placeholder, to be added]</li>
-            <li class="muted">Phone: [placeholder, to be added]</li>
-            <li class="muted">LinkedIn: [placeholder, to be added]</li>
+          <ul class="contact__list reveal" style="--i:2">
+            <li>Email: <a href="mailto:rodz.offbznz@gmail.com">rodz.offbznz@gmail.com</a></li>
           </ul>
           <p class="muted reveal" style="--i:3">Based in General Santos City, Philippines.</p>
         </div>
 
         <div class="form-card reveal" style="--i:2">
-          <form id="contact-form" novalidate>
+          <form id="contact-form" action="https://formsubmit.co/rodz.offbznz@gmail.com" method="POST" novalidate>
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="fhead">
               <p class="fhead__title">Start a project</p>
               <span class="fhead__status"><i aria-hidden="true"></i>Open for new projects</span>
@@ -758,7 +755,7 @@
               <span class="fx__count" id="f-message-count">0 / 1000</span>
               <p class="field__error" id="f-message-err" hidden><svg class="icon" aria-hidden="true"><use href="img/icons/icons.svg#icon-alert"/></svg><span>Please write a short message.</span></p>
             </div>
-            <p class="form-fail field__error" role="alert" hidden>Something went wrong. Please try again.</p>
+            <p class="form-fail field__error" role="alert" hidden>Your message couldn't be sent. Please email me at <a href="mailto:rodz.offbznz@gmail.com">rodz.offbznz@gmail.com</a>.</p>
             <button class="btn btn--primary btn--block fsend" type="submit">
               <span class="btn__label">Send message</span>
               <svg class="fsend__arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -769,7 +766,7 @@
           <div class="form-success" role="status" tabindex="-1" hidden>
             <span class="form-success__icon" aria-hidden="true"><svg class="icon"><use href="img/icons/icons.svg#icon-check"/></svg></span>
             <h3>Message sent.</h3>
-            <p>Thanks for reaching out. The form isn't connected yet, so nothing was actually sent.</p>
+            <p>Thanks for reaching out. I'll reply to you by email soon.</p>
           </div>
         </div>
       </div>
@@ -795,7 +792,6 @@
     </div>
   </footer>
 
-  <button class="replay" type="button" aria-label="Replay the opening animation" title="Replay intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/><path d="M10 9l5 3-5 3z"/></svg><span>Replay intro</span></button>
   <button class="to-top" type="button" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="img/icons/icons.svg#icon-arrow-up"/></svg></button>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
