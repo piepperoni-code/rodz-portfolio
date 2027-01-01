@@ -394,14 +394,19 @@
         .then(({ ok, res }) => {
           if (!ok || !res || res.success !== true) throw new Error((res && res.message) || 'failed');
           done();
-          form.reset();
-          fields.forEach((f) => setError(f, false));
-          if (success) {
-            form.hidden = true;
-            success.hidden = false;
-            success.setAttribute('tabindex', '-1');
-            success.focus({ preventScroll: false });
-          }
+          const reveal = () => {
+            form.reset();
+            fields.forEach((f) => setError(f, false));
+            if (success) {
+              form.hidden = true;
+              success.hidden = false;
+              success.setAttribute('tabindex', '-1');
+              success.focus({ preventScroll: true });
+            }
+          };
+          // Power surge: spark round the card, charged edge, ring of light, then the thank-you
+          if (window.powerSurge && !reduce) window.powerSurge(form.closest('.form-card'), submit, form).then(reveal);
+          else reveal();
         })
         .catch(() => { done(); showFail(payload); });
     });
